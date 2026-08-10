@@ -22,3 +22,10 @@ test('pazienti: a fiscal code finds its patient, one character finds nothing', a
   await page.locator('#patient-query').fill('R');
   await expect(page.locator('#patients-table')).toHaveCount(0);
 });
+
+test('pazienti: the name opens the vaccination card', async ({ page }) => {
+  await mockApi(page);
+  await searchPatient(page, 'De Luca');
+  await patientRow(page, 8).getByRole('link').click();
+  await expect(page.locator('#patient-name')).toHaveText('De Luca Laura');
+});
