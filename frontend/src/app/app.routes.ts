@@ -10,4 +10,8 @@ export const routes: Routes = [
     path: 'pazienti/:id',
     loadComponent: () => import('./features/patients/patient-card.component').then((m) => m.PatientCardComponent),
   },
+  {
+    path: 'vaccini',
+    loadComponent: () => import('./features/vaccines/vaccines.component').then((m) => m.VaccinesComponent),
+  },
 ];
