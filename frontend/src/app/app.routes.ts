@@ -14,4 +14,8 @@ export const routes: Routes = [
     path: 'vaccini',
     loadComponent: () => import('./features/vaccines/vaccines.component').then((m) => m.VaccinesComponent),
   },
+  {
+    path: 'scadenze',
+    loadComponent: () => import('./features/due/due.component').then((m) => m.DueComponent),
+  },
 ];
