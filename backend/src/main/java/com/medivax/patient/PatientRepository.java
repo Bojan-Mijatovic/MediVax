@@ -5,5 +5,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface PatientRepository extends JpaRepository<Patient, Long> {
 
-    List<Patient> findTop50ByLastNameStartingWithOrFiscalCodeStartingWithOrderByLastNameAscFirstNameAsc(String lastName, String fiscalCode);
+    List<Patient> findTop50ByLastNameStartingWithIgnoreCaseOrFiscalCodeStartingWithIgnoreCaseOrderByLastNameAscFirstNameAsc(String lastName, String fiscalCode);
 }

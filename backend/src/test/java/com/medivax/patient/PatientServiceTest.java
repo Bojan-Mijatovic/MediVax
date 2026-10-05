@@ -39,4 +39,10 @@ class PatientServiceTest {
     void oneCharacterFindsNothing() {
         assertThat(service.search("Z")).isEmpty();
     }
+
+    @Test
+    void theSearchIgnoresCase() {
+        assertThat(service.search("zanetti")).extracting(Patient::getLastName).containsExactly("Zanetti");
+        assertThat(service.search("zzztst80")).extracting(Patient::getLastName).containsExactly("Zanetti");
+    }
 }

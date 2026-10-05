@@ -17,12 +17,12 @@ public class PatientService {
         this.patients = patients;
     }
 
-    /** Patients whose surname or fiscal code starts with `query`. */
+    /** Patients whose surname or fiscal code starts with `query`, in any case ("rossi" finds "Rossi"). */
     @Transactional(readOnly = true)
     public List<Patient> search(String query) {
         String q = query == null ? "" : query.trim();
         if (q.length() < MIN_QUERY) return List.of();
-        return patients.findTop50ByLastNameStartingWithOrFiscalCodeStartingWithOrderByLastNameAscFirstNameAsc(q, q);
+        return patients.findTop50ByLastNameStartingWithIgnoreCaseOrFiscalCodeStartingWithIgnoreCaseOrderByLastNameAscFirstNameAsc(q, q);
     }
 
     @Transactional(readOnly = true)
