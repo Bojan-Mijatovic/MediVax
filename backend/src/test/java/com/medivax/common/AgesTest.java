@@ -16,6 +16,12 @@ class AgesTest {
     }
 
     @Test
+    void theAgeGoesUpOnTheBirthday() {
+        assertThat(Ages.years(BIRTH, LocalDate.of(2026, 6, 14))).isEqualTo(15);
+        assertThat(Ages.years(BIRTH, LocalDate.of(2026, 6, 15))).isEqualTo(16);
+    }
+
+    @Test
     void datesAreWrittenTheItalianWay() {
         assertThat(Ages.italian(LocalDate.of(2026, 3, 4))).isEqualTo("04/03/2026");
     }

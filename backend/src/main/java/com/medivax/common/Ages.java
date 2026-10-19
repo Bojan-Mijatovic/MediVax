@@ -16,9 +16,9 @@ public final class Ages {
         return (int) Period.between(birthDate, on).toTotalMonths();
     }
 
-    /** Whole years from the birth date to `on`. */
+    /** Whole years from the birth date to `on`: the age goes up on the birthday, not on 1 January. */
     public static int years(LocalDate birthDate, LocalDate on) {
-        return on.getYear() - birthDate.getYear();
+        return Period.between(birthDate, on).getYears();
     }
 
     /** "14/03/2026" for messages the centre's staff read. */
