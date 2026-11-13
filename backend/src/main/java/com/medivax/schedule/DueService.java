@@ -45,7 +45,8 @@ public class DueService {
         for (Map.Entry<Long, List<Dose>> e : byPatient.entrySet()) {
             Patient p = byId.get(e.getKey());
             for (NextDose n : Schedule.nextDoses(e.getValue(), catalog)) {
-                if (!n.dueOn().isBefore(from) && n.dueOn().isBefore(to)) {
+                // VAX-13: `to` is included too (Sunday of the week)
+                if (!n.dueOn().isBefore(from) && !n.dueOn().isAfter(to)) {
                     out.add(new DueRow(p.getId(), p.displayName(), p.getFiscalCode(), p.getPhone(), n.vaccineCode(), n.vaccineName(), n.doseNumber(), n.dueOn(), n.booster()));
                 }
             }
