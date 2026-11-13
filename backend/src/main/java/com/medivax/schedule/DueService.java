@@ -40,12 +40,12 @@ public class DueService {
         if (to.isBefore(from)) throw new BadRequestException("to: before from");
         Map<String, Vaccine> catalog = vaccines.findAll().stream().collect(Collectors.toMap(Vaccine::getCode, Function.identity()));
         Map<Long, List<Dose>> byPatient = doses.findAll().stream().collect(Collectors.groupingBy(Dose::getPatientId));
-        Map<Long, Patient> people = patients.findAllById(byPatient.keySet()).stream().collect(Collectors.toMap(Patient::getId, Function.identity()));
+        Map<Long, Patient> byId = patients.findAllById(byPatient.keySet()).stream().collect(Collectors.toMap(Patient::getId, Function.identity()));
         List<DueRow> out = new ArrayList<>();
         for (Map.Entry<Long, List<Dose>> e : byPatient.entrySet()) {
-            Patient p = people.get(e.getKey());
+            Patient p = byId.get(e.getKey());
             for (NextDose n : Schedule.nextDoses(e.getValue(), catalog)) {
-                if (!n.dueOn().isBefore(from) && !n.dueOn().isAfter(to)) {
+                if (!n.dueOn().isBefore(from) && n.dueOn().isBefore(to)) {
                     out.add(new DueRow(p.getId(), p.displayName(), p.getFiscalCode(), p.getPhone(), n.vaccineCode(), n.vaccineName(), n.doseNumber(), n.dueOn(), n.booster()));
                 }
             }
