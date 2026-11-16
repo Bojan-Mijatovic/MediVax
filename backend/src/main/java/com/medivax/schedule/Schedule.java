@@ -25,7 +25,7 @@ public final class Schedule {
      */
     public static Optional<NextDose> next(Vaccine vaccine, List<Dose> given) {
         if (given.isEmpty()) return Optional.empty();
-        Dose last = given.stream().max(Comparator.comparing(Dose::getGivenOn).thenComparing(Dose::getDoseNumber)).orElseThrow();
+        Dose last = given.get(0); // the repository returns the doses already ordered
         int count = given.stream().mapToInt(Dose::getDoseNumber).max().orElse(0);
         if (count < vaccine.getDoses()) {
             return Optional.of(new NextDose(vaccine.getCode(), vaccine.getName(), count + 1, last.getGivenOn().plusDays(vaccine.getIntervalDays()), false));
