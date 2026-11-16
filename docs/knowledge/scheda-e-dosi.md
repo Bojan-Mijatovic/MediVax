@@ -16,6 +16,9 @@ Records the doses given at the vaccination centre and builds the patient's vacci
 
 ## Known issues
 
+### VAX-21: Next dose due too early: counted from the first dose
+On the "Scheda paziente" screen, the next dose under "Prossime dosi" was due too early and wrongly shown as "in ritardo", and "Registra una dose" accepted a dose before its interval. The cause was `Schedule.next` (Scadenze component). The full entry is in [Scadenze](scadenze.md#vax-21-next-dose-due-too-early-counted-from-the-first-dose).
+
 ### VAX-16: Dose refused for a patient exactly at the maximum age
 - **Type**: bug (regression)
 - **Resolved**: 2026-11-16 by Bojan Mijatovic (Jira, Done). Fix commit `c7f9918` of 2026-11-16
