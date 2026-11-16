@@ -32,7 +32,8 @@ export function addDays(iso: string, days: number): string {
 /** The week of `iso`, Monday to Sunday (the centre's week starts on Monday). */
 export function weekOf(iso: string): { from: string; to: string } {
   const d = parse(iso);
-  const sinceMonday = d.getDay() - 1;
+  // getDay() is 0 on Sunday: "- 1" would give -1 and jump to the next week (VAX-19). Sunday is 6 days after Monday.
+  const sinceMonday = (d.getDay() + 6) % 7;
   const from = addDays(iso, -sinceMonday);
   return { from, to: addDays(from, 6) };
 }
