@@ -25,7 +25,9 @@ public final class Schedule {
      */
     public static Optional<NextDose> next(Vaccine vaccine, List<Dose> given) {
         if (given.isEmpty()) return Optional.empty();
-        Dose last = given.get(0); // the repository returns the doses already ordered
+        // VAX-21: callers pass the doses oldest first (or by dose number), so get(0) is the first dose, not the last.
+        // max() finds the last one in a single pass, still without sorting, whatever the order of `given`.
+        Dose last = given.stream().max(Comparator.comparing(Dose::getGivenOn).thenComparing(Dose::getDoseNumber)).orElseThrow();
         int count = given.stream().mapToInt(Dose::getDoseNumber).max().orElse(0);
         if (count < vaccine.getDoses()) {
             return Optional.of(new NextDose(vaccine.getCode(), vaccine.getName(), count + 1, last.getGivenOn().plusDays(vaccine.getIntervalDays()), false));
