@@ -34,7 +34,7 @@ public class DueService {
         this.vaccines = vaccines;
     }
 
-    /** The next doses due from `from` (included) to `to` (excluded), the earliest first: periods are half-open, as the SMS gateway counts them. */
+    /** The next doses due from `from` to `to`, both included, the earliest first. */
     @Transactional(readOnly = true)
     public List<DueRow> due(LocalDate from, LocalDate to) {
         if (to.isBefore(from)) throw new BadRequestException("to: before from");
@@ -45,7 +45,9 @@ public class DueService {
         for (Map.Entry<Long, List<Dose>> e : byPatient.entrySet()) {
             Patient p = byId.get(e.getKey());
             for (NextDose n : Schedule.nextDoses(e.getValue(), catalog)) {
-                if (!n.dueOn().isBefore(from) && n.dueOn().isBefore(to)) {
+                // VAX-13, VAX-17: `to` is included too (Sunday of the week); a half-open
+                // [from, to) period belongs in the caller that needs it, not in the call list.
+                if (!n.dueOn().isBefore(from) && !n.dueOn().isAfter(to)) {
                     out.add(new DueRow(p.getId(), p.displayName(), p.getFiscalCode(), p.getPhone(), n.vaccineCode(), n.vaccineName(), n.doseNumber(), n.dueOn(), n.booster()));
                 }
             }
