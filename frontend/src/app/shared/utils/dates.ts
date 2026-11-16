@@ -5,7 +5,7 @@ export function localIsoDate(date: Date): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
 
-/** Today as "yyyy-MM-dd". */
+/** Today as "yyyy-MM-dd" (local time). */
 export function today(): string {
   return localIsoDate(new Date());
 }
@@ -32,7 +32,7 @@ export function addDays(iso: string, days: number): string {
 /** The week of `iso`, Monday to Sunday (the centre's week starts on Monday). */
 export function weekOf(iso: string): { from: string; to: string } {
   const d = parse(iso);
-  const sinceMonday = (d.getDay() + 6) % 7;
+  const sinceMonday = d.getDay() - 1;
   const from = addDays(iso, -sinceMonday);
   return { from, to: addDays(from, 6) };
 }
