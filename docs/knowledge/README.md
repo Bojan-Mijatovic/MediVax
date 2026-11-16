@@ -16,6 +16,7 @@ Known problems of MediVax, their root cause and their fix, recorded when a Jira 
 | Ticket | Title | Component | Date |
 |---|---|---|---|
 | VAX-21 | Next dose due too early: counted from the first dose | [Scadenze](scadenze.md#vax-21-next-dose-due-too-early-counted-from-the-first-dose) (reference in [Scheda e dosi](scheda-e-dosi.md)) | 2026-11-16 |
+| VAX-19 | Scadenze shows the following week on a Sunday | [Scadenze](scadenze.md#vax-19-scadenze-shows-the-following-week-on-a-sunday) (reference in [Shared](shared-dates-labels-layout.md)) | 2026-11-16 |
 | VAX-17 | Doses due on Sunday missing from the Scadenze week again | [Scadenze](scadenze.md#vax-17-doses-due-on-sunday-missing-from-the-scadenze-week-again) | 2026-11-16 |
 | VAX-16 | Dose refused for a patient exactly at the maximum age | [Scheda e dosi](scheda-e-dosi.md#vax-16-dose-refused-for-a-patient-exactly-at-the-maximum-age) | 2026-11-16 |
 | VAX-13 | Doses due on Sunday missing from the Scadenze week | [Scadenze](scadenze.md#vax-13-doses-due-on-sunday-missing-from-the-scadenze-week) | 2026-11-13 |
