@@ -61,8 +61,9 @@ public class DoseService {
             throw new ConflictException("age: " + vaccine.getCode() + " is given from " + vaccine.getMinAgeMonths() + " months, the patient is " + months + " months old");
         }
         // The age on the day of the dose, not today: a dose can be recorded afterwards.
+        // The maximum age is included (VAX-16): HPV up to 26 years means a 26-year-old still gets it.
         int years = Ages.years(patient.getBirthDate(), request.givenOn());
-        if (vaccine.getMaxAgeYears() != null && years >= vaccine.getMaxAgeYears()) {
+        if (vaccine.getMaxAgeYears() != null && years > vaccine.getMaxAgeYears()) {
             throw new ConflictException("age: " + vaccine.getCode() + " is given up to " + vaccine.getMaxAgeYears() + " years, the patient is " + years);
         }
 
