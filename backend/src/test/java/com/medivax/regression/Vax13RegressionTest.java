@@ -49,7 +49,7 @@ class Vax13RegressionTest {
                 });
 
         // GET /api/due?from=2026-11-16&to=2026-11-22: "from and to, both included" (VAX-8).
-        List<DueRow> week = due.due(MONDAY, SUNDAY.plusDays(1)); // periods are half-open: [from, to)
+        List<DueRow> week = due.due(MONDAY, SUNDAY);
 
         assertThat(week)
                 .as("doses due in the week %s..%s (to is included, so Sunday's doses must be listed)", MONDAY, SUNDAY)
@@ -60,5 +60,11 @@ class Vax13RegressionTest {
                     assertThat(r.doseNumber()).isEqualTo(2);
                     assertThat(r.dueOn()).isEqualTo(SUNDAY);
                 });
+
+        // A one-day range (from == to) is a valid range and must list the doses due on that day.
+        assertThat(due.due(SUNDAY, SUNDAY))
+                .as("doses due on %s alone (from == to)", SUNDAY)
+                .extracting(DueRow::patientId)
+                .contains(FERRARA_IOLANDA);
     }
 }
