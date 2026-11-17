@@ -8,8 +8,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class PatientService {
 
-    /** Fewer characters match too many patients to be useful. */
-    static final int MIN_QUERY = 2;
+    /** Fewer characters match too many patients to be useful (the list stops at 50). */
+    static final int MIN_QUERY = 3;
 
     private final PatientRepository patients;
 
