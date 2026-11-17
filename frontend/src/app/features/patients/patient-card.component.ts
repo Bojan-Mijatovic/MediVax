@@ -32,7 +32,7 @@ import { PatientApiService } from './patient-api.service';
               @for (n of c.next; track n.vaccineCode) {
                 <tr [attr.data-vaccine]="n.vaccineCode">
                   <td>{{ n.vaccineName }}</td>
-                  <td>{{ doseLabel(n.doseNumber, n.booster) }}</td>
+                  <td>{{ doseLabel(n.doseNumber, false) }}</td>
                   <td>{{ formatDate(n.dueOn) }}</td>
                   <td>@if (late(n)) { <span class="chip late">in ritardo</span> }</td>
                 </tr>
