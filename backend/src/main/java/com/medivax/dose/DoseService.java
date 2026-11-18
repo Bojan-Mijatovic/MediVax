@@ -74,7 +74,8 @@ public class DoseService {
             if (next.isEmpty()) {
                 throw new ConflictException("vaccineCode: the series of " + vaccine.getCode() + " is complete");
             }
-            if (request.givenOn().isBefore(next.get().dueOn())) {
+            // Inside the series a dose waits for its interval.
+            if (!next.get().booster() && request.givenOn().isBefore(next.get().dueOn())) {
                 throw new ConflictException("givenOn: dose " + next.get().doseNumber() + " of " + vaccine.getCode() + " not before " + Ages.italian(next.get().dueOn()));
             }
             number = next.get().doseNumber();
