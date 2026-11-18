@@ -17,6 +17,6 @@ public class VaccineController {
 
     @GetMapping
     public List<Vaccine> list() {
-        return vaccines.findAllByOrderByName();
+        return vaccines.findAll();
     }
 }
