@@ -18,7 +18,7 @@ import { PatientApiService } from './patient-api.service';
       <section class="card">
         <h1 class="page-title" id="patient-name">{{ c.patient.lastName }} {{ c.patient.firstName }}</h1>
         <p class="muted" id="patient-details">
-          {{ c.patient.fiscalCode }} · {{ sexLabel(c.patient.sex) }} · nato/a il {{ formatDate(c.patient.birthDate) }} a {{ c.patient.birthPlace }} ·
+          {{ c.patient.fiscalCode }} · {{ c.patient.sex }} · nato/a il {{ formatDate(c.patient.birthDate) }} a {{ c.patient.birthPlace }} ·
           {{ age(c.patient.birthDate) }} anni
         </p>
       </section>
