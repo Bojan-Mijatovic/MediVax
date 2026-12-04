@@ -8,8 +8,11 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class PatientService {
 
-    /** Fewer characters match too many patients to be useful (the list stops at 50). */
-    static final int MIN_QUERY = 3;
+    /**
+     * Fewer characters match too many patients to be useful (the list stops at 50).
+     * Must stay equal to MIN_QUERY in patient-search.component.ts ("almeno 2 caratteri", VAX-2; VAX-25).
+     */
+    static final int MIN_QUERY = 2;
 
     private final PatientRepository patients;
 
